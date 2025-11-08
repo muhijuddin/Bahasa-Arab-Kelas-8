@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bahasa Arab Kelas 8</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .app-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin: 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chapter-button {
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            border: none;
+            border-radius: 15px;
+            padding: 2rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .chapter-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+        }
+
+        .chapter-button:active {
+            transform: translateY(-2px);
+        }
+
+        .chapter-number {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .chapter-title-ar {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+            direction: rtl;
+        }
+
+        .chapter-subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+            font-style: italic;
+        }
+
+        .evaluasi-button {
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+        }
+
+        .evaluasi-button:hover {
+            background: linear-gradient(135deg, #fbd38d 0%, #f6ad55 100%);
+        }
+
+        .evaluasi-button .chapter-number,
+        .evaluasi-button .chapter-title-ar,
+        .evaluasi-button .chapter-subtitle {
+            color: white;
+        }
+
+        .watermark {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-top: auto;
+        }
+
+        .watermark-text {
+            font-size: 1rem;
+            color: #ffffff;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .detail-page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .detail-page.active {
+            display: block;
+        }
+
+        .back-button {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .detail-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            min-height: 400px;
+        }
+
+        .detail-title {
+            font-size: 3rem;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 1rem;
+            direction: rtl;
+        }
+
+        .detail-subtitle {
+            font-size: 1.8rem;
+            color: #718096;
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .detail-description {
+            font-size: 1.2rem;
+            color: #4a5568;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .sub-navigation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .sub-nav-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .sub-nav-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+        }
+
+        .sub-nav-button:active {
+            transform: translateY(-1px);
+        }
+
+        .sub-nav-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .sub-detail-page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .sub-detail-page.active {
+            display: block;
+        }
+
+        .sub-detail-content {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            min-height: 500px;
+        }
+
+        .sub-detail-title {
+            font-size: 2.5rem;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .sub-detail-subtitle {
+            font-size: 1.5rem;
+            color: #718096;
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+
+        .sub-detail-text {
+            font-size: 1.1rem;
+            color: #4a5568;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-title {
+                font-size: 1.8rem;
+                padding: 1rem;
+            }
+
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chapter-button {
+                padding: 1.5rem 1rem;
+            }
+
+            .detail-content {
+                padding: 2rem;
+            }
+
+            .detail-title {
+                font-size: 2rem;
+            }
+
+            .detail-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div id="mainPage">
+   <div class="container">
+    <div class="header">
+     <h1 class="app-title" id="appTitle">BAHASA ARAB KELAS 8 MTSN 6 BOYOLALI</h1>
+    </div>
+    <div class="content">
+     <div class="button-grid"><button class="chapter-button" onclick="showDetail('bab1')">
+       <div class="chapter-number">
+        BAB 1
+       </div>
+       <div class="chapter-title-ar" id="bab1Title">
+        اَلسَّاعَةُ
+       </div>
+       <div class="chapter-subtitle" id="bab1Subtitle">
+        Jam
+       </div></button> <button class="chapter-button" onclick="showDetail('bab2')">
+       <div class="chapter-number">
+        BAB 2
+       </div>
+       <div class="chapter-title-ar" id="bab2Title">
+        يَوْمِيَّاتُنَا
+       </div>
+       <div class="chapter-subtitle" id="bab2Subtitle">
+        Keseharian Kita
+       </div></button> <button class="chapter-button" onclick="showDetail('bab3')">
+       <div class="chapter-number">
+        BAB 3
+       </div>
+       <div class="chapter-title-ar" id="bab3Title">
+        اَلْهِوَايَةُ
+       </div>
+       <div class="chapter-subtitle" id="bab3Subtitle">
+        Hobi
+       </div></button> <button class="chapter-button evaluasi-button" onclick="showDetail('evaluasi')">
+       <div class="chapter-number">
+        📝
+       </div>
+       <div class="chapter-title-ar" id="evaluasiText">
+        EVALUASI
+       </div>
+       <div class="chapter-subtitle">
+        Ujian Tengah Semester
+       </div></button> <button class="chapter-button" onclick="showDetail('bab4')">
+       <div class="chapter-number">
+        BAB 4
+       </div>
+       <div class="chapter-title-ar" id="bab4Title">
+        اَلرِّيَاضَةُ
+       </div>
+       <div class="chapter-subtitle" id="bab4Subtitle">
+        Olahraga
+       </div></button> <button class="chapter-button" onclick="showDetail('bab5')">
+       <div class="chapter-number">
+        BAB 5
+       </div>
+       <div class="chapter-title-ar" id="bab5Title">
+        اَلْمِهْنَةُ
+       </div>
+       <div class="chapter-subtitle" id="bab5Subtitle">
+        Profesi
+       </div></button> <button class="chapter-button" onclick="showDetail('bab6')">
+       <div class="chapter-number">
+        BAB 6
+       </div>
+       <div class="chapter-title-ar" id="bab6Title">
+        عِيَادَةُ الْمَرِيْضَ
+       </div>
+       <div class="chapter-subtitle" id="bab6Subtitle">
+        Menjenguk Orang Sakit
+       </div></button> <button class="chapter-button evaluasi-button" onclick="showDetail('evaluasiAkhir')">
+       <div class="chapter-number">
+        🎓
+       </div>
+       <div class="chapter-title-ar" id="evaluasiAkhirText">
+        EVALUASI AKHIR
+       </div>
+       <div class="chapter-subtitle">
+        Ujian Akhir Semester
+       </div></button>
+     </div>
+     <div class="watermark">
+      <div class="watermark-text" id="watermarkText">
+       KELOMPOK 6 DESAIN APLIKASI PEMBELAJARAN BAHASA ARAB
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="detailPage" class="detail-page">
+   <div class="container"><button class="back-button" onclick="showMain()">← Kembali ke Halaman Utama</button>
+    <div class="detail-content">
+     <div class="detail-title" id="detailTitle"></div>
+     <div class="detail-subtitle" id="detailSubtitle"></div>
+     <div class="detail-description" id="detailDescription"></div>
+     <div class="sub-navigation" id="subNavigation" style="display: none;"><button class="sub-nav-button" onclick="showSubDetail('tujuan')"> <span class="sub-nav-icon">🎯</span> Tujuan Pembelajaran </button> <button class="sub-nav-button" onclick="showSubDetail('materi')"> <span class="sub-nav-icon">📚</span> Materi Pembelajaran </button> <button class="sub-nav-button" onclick="showSubDetail('latihan')"> <span class="sub-nav-icon">✏️</span> Latihan Soal </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="subDetailPage" class="sub-detail-page">
+   <div class="container"><button class="back-button" onclick="showDetailFromSub()">← Kembali ke Halaman Bab</button>
+    <div class="sub-detail-content">
+     <div class="sub-detail-title" id="subDetailTitle"></div>
+     <div class="sub-detail-subtitle" id="subDetailSubtitle"></div>
+     <div class="sub-detail-text" id="subDetailText"></div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            app_title: "BAHASA ARAB KELAS 8 MTSN 6 BOYOLALI",
+            bab1_title: "اَلسَّاعَةُ",
+            bab1_subtitle: "Jam",
+            bab2_title: "يَوْمِيَّاتُنَا",
+            bab2_subtitle: "Keseharian Kita",
+            bab3_title: "اَلْهِوَايَةُ",
+            bab3_subtitle: "Hobi",
+            evaluasi_text: "EVALUASI",
+            evaluasi_akhir_text: "EVALUASI AKHIR",
+            bab4_title: "اَلرِّيَاضَةُ",
+            bab4_subtitle: "Olahraga",
+            bab5_title: "اَلْمِهْنَةُ",
+            bab5_subtitle: "Profesi",
+            bab6_title: "عِيَادَةُ الْمَرِيْضَ",
+            bab6_subtitle: "Menjenguk Orang Sakit",
+            watermark_text: "KELOMPOK 6 DESAIN APLIKASI PEMBELAJARAN BAHASA ARAB",
+            background_color: "#667eea",
+            button_color: "#ffffff",
+            text_color: "#2d3748",
+            accent_color: "#f6ad55",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        let currentChapter = '';
+
+        function showDetail(chapter) {
+            const mainPage = document.getElementById('mainPage');
+            const detailPage = document.getElementById('detailPage');
+            const detailTitle = document.getElementById('detailTitle');
+            const detailSubtitle = document.getElementById('detailSubtitle');
+            const detailDescription = document.getElementById('detailDescription');
+            const subNavigation = document.getElementById('subNavigation');
+
+            currentChapter = chapter;
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+
+            const chapters = {
+                bab1: {
+                    title: config.bab1_title || defaultConfig.bab1_title,
+                    subtitle: config.bab1_subtitle || defaultConfig.bab1_subtitle,
+                    description: 'Pelajari tentang waktu dan jam dalam Bahasa Arab. Materi ini mencakup cara menyebutkan waktu, jam, dan ungkapan-ungkapan terkait waktu.',
+                    hasSubNav: true
+                },
+                bab2: {
+                    title: config.bab2_title || defaultConfig.bab2_title,
+                    subtitle: config.bab2_subtitle || defaultConfig.bab2_subtitle,
+                    description: 'Pelajari kosakata dan percakapan sehari-hari dalam Bahasa Arab. Materi mencakup aktivitas harian dan rutinitas.',
+                    hasSubNav: true
+                },
+                bab3: {
+                    title: config.bab3_title || defaultConfig.bab3_title,
+                    subtitle: config.bab3_subtitle || defaultConfig.bab3_subtitle,
+                    description: 'Pelajari tentang hobi dan kegemaran dalam Bahasa Arab. Materi mencakup berbagai jenis hobi dan cara mengungkapkannya.',
+                    hasSubNav: true
+                },
+                evaluasi: {
+                    title: config.evaluasi_text || defaultConfig.evaluasi_text,
+                    subtitle: 'Ujian Tengah Semester',
+                    description: 'Halaman evaluasi untuk menguji pemahaman materi Bab 1, 2, dan 3. Kerjakan soal-soal dengan teliti!',
+                    hasSubNav: false
+                },
+                evaluasiAkhir: {
+                    title: config.evaluasi_akhir_text || defaultConfig.evaluasi_akhir_text,
+                    subtitle: 'Ujian Akhir Semester',
+                    description: 'Halaman evaluasi akhir untuk menguji pemahaman seluruh materi Bab 1 sampai 6. Ujian komprehensif untuk menilai pencapaian pembelajaran!',
+                    hasSubNav: false
+                },
+                bab4: {
+                    title: config.bab4_title || defaultConfig.bab4_title,
+                    subtitle: config.bab4_subtitle || defaultConfig.bab4_subtitle,
+                    description: 'Pelajari tentang olahraga dan aktivitas fisik dalam Bahasa Arab. Materi mencakup nama-nama olahraga dan ungkapan terkait.',
+                    hasSubNav: true
+                },
+                bab5: {
+                    title: config.bab5_title || defaultConfig.bab5_title,
+                    subtitle: config.bab5_subtitle || defaultConfig.bab5_subtitle,
+                    description: 'Pelajari tentang berbagai profesi dan pekerjaan dalam Bahasa Arab. Materi mencakup nama-nama profesi dan deskripsinya.',
+                    hasSubNav: true
+                },
+                bab6: {
+                    title: config.bab6_title || defaultConfig.bab6_title,
+                    subtitle: config.bab6_subtitle || defaultConfig.bab6_subtitle,
+                    description: 'Pelajari tentang etika dan ungkapan saat menjenguk orang sakit dalam Bahasa Arab. Materi mencakup doa dan percakapan.',
+                    hasSubNav: true
+                }
+            };
+
+            const selectedChapter = chapters[chapter];
+            detailTitle.textContent = selectedChapter.title;
+            detailSubtitle.textContent = selectedChapter.subtitle;
+            detailDescription.textContent = selectedChapter.description;
+
+            // Show or hide sub-navigation based on chapter type
+            if (selectedChapter.hasSubNav) {
+                subNavigation.style.display = 'grid';
+            } else {
+                subNavigation.style.display = 'none';
+            }
+
+            mainPage.style.display = 'none';
+            detailPage.classList.add('active');
+        }
+
+        function showSubDetail(subType) {
+            const detailPage = document.getElementById('detailPage');
+            const subDetailPage = document.getElementById('subDetailPage');
+            const subDetailTitle = document.getElementById('subDetailTitle');
+            const subDetailSubtitle = document.getElementById('subDetailSubtitle');
+            const subDetailText = document.getElementById('subDetailText');
+
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+
+            const subContent = {
+                tujuan: {
+                    title: '🎯 Tujuan Pembelajaran',
+                    subtitle: getChapterTitle(currentChapter),
+                    text: getTujuanContent(currentChapter)
+                },
+                materi: {
+                    title: '📚 Materi Pembelajaran',
+                    subtitle: getChapterTitle(currentChapter),
+                    text: getMateriContent(currentChapter)
+                },
+                latihan: {
+                    title: '✏️ Latihan Soal',
+                    subtitle: getChapterTitle(currentChapter),
+                    text: getLatihanContent(currentChapter)
+                }
+            };
+
+            const selectedContent = subContent[subType];
+            subDetailTitle.textContent = selectedContent.title;
+            subDetailSubtitle.textContent = selectedContent.subtitle;
+            subDetailText.innerHTML = selectedContent.text;
+
+            detailPage.classList.remove('active');
+            subDetailPage.classList.add('active');
+        }
+
+        function showDetailFromSub() {
+            const detailPage = document.getElementById('detailPage');
+            const subDetailPage = document.getElementById('subDetailPage');
+
+            subDetailPage.classList.remove('active');
+            detailPage.classList.add('active');
+        }
+
+        function getChapterTitle(chapter) {
+            const config = window.elementSdk ? window.elementSdk.config : defaultConfig;
+            const titles = {
+                bab1: config.bab1_title || defaultConfig.bab1_title,
+                bab2: config.bab2_title || defaultConfig.bab2_title,
+                bab3: config.bab3_title || defaultConfig.bab3_title,
+                bab4: config.bab4_title || defaultConfig.bab4_title,
+                bab5: config.bab5_title || defaultConfig.bab5_title,
+                bab6: config.bab6_title || defaultConfig.bab6_title
+            };
+            return titles[chapter] || '';
+        }
+
+        function getTujuanContent(chapter) {
+            const tujuan = {
+                bab1: `
+                    <h3>Tujuan Pembelajaran Bab 1 - Jam (اَلسَّاعَةُ)</h3>
+                    <ul>
+                        <li>Siswa mampu menyebutkan waktu dalam Bahasa Arab dengan benar</li>
+                        <li>Siswa dapat menggunakan kosakata terkait waktu dan jam</li>
+                        <li>Siswa mampu membuat kalimat sederhana tentang waktu</li>
+                        <li>Siswa dapat memahami percakapan sehari-hari tentang waktu</li>
+                    </ul>
+                `,
+                bab2: `
+                    <h3>Tujuan Pembelajaran Bab 2 - Keseharian Kita (يَوْمِيَّاتُنَا)</h3>
+                    <ul>
+                        <li>Siswa mampu menyebutkan aktivitas sehari-hari dalam Bahasa Arab</li>
+                        <li>Siswa dapat menggunakan kosakata tentang rutinitas harian</li>
+                        <li>Siswa mampu menceritakan kegiatan sehari-hari</li>
+                        <li>Siswa dapat memahami teks tentang aktivitas harian</li>
+                    </ul>
+                `,
+                bab3: `
+                    <h3>Tujuan Pembelajaran Bab 3 - Hobi (اَلْهِوَايَةُ)</h3>
+                    <ul>
+                        <li>Siswa mampu menyebutkan berbagai jenis hobi dalam Bahasa Arab</li>
+                        <li>Siswa dapat menggunakan kosakata tentang kegemaran</li>
+                        <li>Siswa mampu menceritakan hobi dan minat mereka</li>
+                        <li>Siswa dapat memahami percakapan tentang hobi</li>
+                    </ul>
+                `,
+                bab4: `
+                    <h3>Tujuan Pembelajaran Bab 4 - Olahraga (اَلرِّيَاضَةُ)</h3>
+                    <ul>
+                        <li>Siswa mampu menyebutkan nama-nama olahraga dalam Bahasa Arab</li>
+                        <li>Siswa dapat menggunakan kosakata tentang aktivitas fisik</li>
+                        <li>Siswa mampu menceritakan kegiatan olahraga</li>
+                        <li>Siswa dapat memahami teks tentang olahraga</li>
+                    </ul>
+                `,
+                bab5: `
+                    <h3>Tujuan Pembelajaran Bab 5 - Profesi (اَلْمِهْنَةُ)</h3>
+                    <ul>
+                        <li>Siswa mampu menyebutkan berbagai profesi dalam Bahasa Arab</li>
+                        <li>Siswa dapat menggunakan kosakata tentang pekerjaan</li>
+                        <li>Siswa mampu mendeskripsikan profesi dan tugasnya</li>
+                        <li>Siswa dapat memahami percakapan tentang pekerjaan</li>
+                    </ul>
+                `,
+                bab6: `
+                    <h3>Tujuan Pembelajaran Bab 6 - Menjenguk Orang Sakit (عِيَادَةُ الْمَرِيْضَ)</h3>
+                    <ul>
+                        <li>Siswa mampu menggunakan ungkapan saat menjenguk orang sakit</li>
+                        <li>Siswa dapat menggunakan kosakata tentang kesehatan</li>
+                        <li>Siswa mampu membaca doa untuk orang sakit</li>
+                        <li>Siswa dapat memahami etika menjenguk dalam Islam</li>
+                    </ul>
+                `
+            };
+            return tujuan[chapter] || '<p>Tujuan pembelajaran akan segera tersedia.</p>';
+        }
+
+        function getMateriContent(chapter) {
+            const materi = {
+                bab1: `
+                    <h3>Materi Pembelajaran - Jam (اَلسَّاعَةُ)</h3>
+                    <h4>Kosakata Utama:</h4>
+                    <ul>
+                        <li>اَلسَّاعَةُ (as-saa'ah) = Jam</li>
+                        <li>اَلْوَقْتُ (al-waqtu) = Waktu</li>
+                        <li>دَقِيْقَةٌ (daqiiqah) = Menit</li>
+                        <li>ثَانِيَةٌ (tsaaniyah) = Detik</li>
+                    </ul>
+                    <h4>Ungkapan Waktu:</h4>
+                    <ul>
+                        <li>كَمِ السَّاعَةُ؟ (Kam as-saa'ah?) = Jam berapa?</li>
+                        <li>اَلسَّاعَةُ الْوَاحِدَةُ (As-saa'atu al-waahidah) = Jam satu</li>
+                        <li>اَلسَّاعَةُ الثَّانِيَةُ (As-saa'atu ats-tsaaniyah) = Jam dua</li>
+                    </ul>
+                `,
+                bab2: `
+                    <h3>Materi Pembelajaran - Keseharian Kita (يَوْمِيَّاتُنَا)</h3>
+                    <h4>Aktivitas Harian:</h4>
+                    <ul>
+                        <li>اِسْتَيْقَظَ (istayqazha) = Bangun tidur</li>
+                        <li>تَوَضَّأَ (tawadhdha') = Berwudhu</li>
+                        <li>صَلَّى (shallaa) = Shalat</li>
+                        <li>أَكَلَ (akala) = Makan</li>
+                        <li>ذَهَبَ إِلَى الْمَدْرَسَةِ (dzahaba ilaa al-madrasah) = Pergi ke sekolah</li>
+                    </ul>
+                `,
+                bab3: `
+                    <h3>Materi Pembelajaran - Hobi (اَلْهِوَايَةُ)</h3>
+                    <h4>Jenis-jenis Hobi:</h4>
+                    <ul>
+                        <li>قِرَاءَةُ الْكُتُبِ (qiraa'atu al-kutub) = Membaca buku</li>
+                        <li>كِتَابَةُ الشِّعْرِ (kitaabatu asy-syi'ri) = Menulis puisi</li>
+                        <li>لَعِبُ كُرَةِ الْقَدَمِ (la'ibu kurati al-qadam) = Main sepak bola</li>
+                        <li>اَلرَّسْمُ (ar-rasmu) = Menggambar</li>
+                    </ul>
+                `,
+                bab4: `
+                    <h3>Materi Pembelajaran - Olahraga (اَلرِّيَاضَةُ)</h3>
+                    <h4>Jenis-jenis Olahraga:</h4>
+                    <ul>
+                        <li>كُرَةُ الْقَدَمِ (kuratu al-qadam) = Sepak bola</li>
+                        <li>كُرَةُ السَّلَّةِ (kuratu as-sallah) = Bola basket</li>
+                        <li>السِّبَاحَةُ (as-sibaahah) = Renang</li>
+                        <li>الْجَرْيُ (al-jaryu) = Lari</li>
+                    </ul>
+                `,
+                bab5: `
+                    <h3>Materi Pembelajaran - Profesi (اَلْمِهْنَةُ)</h3>
+                    <h4>Berbagai Profesi:</h4>
+                    <ul>
+                        <li>مُدَرِّسٌ (mudarris) = Guru</li>
+                        <li>طَبِيْبٌ (thabiib) = Dokter</li>
+                        <li>مُهَنْدِسٌ (muhandis) = Insinyur</li>
+                        <li>تَاجِرٌ (taajir) = Pedagang</li>
+                    </ul>
+                `,
+                bab6: `
+                    <h3>Materi Pembelajaran - Menjenguk Orang Sakit (عِيَادَةُ الْمَرِيْضَ)</h3>
+                    <h4>Ungkapan dan Doa:</h4>
+                    <ul>
+                        <li>كَيْفَ حَالُكَ؟ (Kayfa haaluk?) = Bagaimana kabarmu?</li>
+                        <li>أَسْأَلُ اللهَ لَكَ الشِّفَاءَ (As'alu Allaha laka asy-syifaa') = Saya memohon kesembuhan untukmu kepada Allah</li>
+                        <li>عَافَاكَ اللهُ (Aafaaka Allah) = Semoga Allah menyembuhkanmu</li>
+                    </ul>
+                `
+            };
+            return materi[chapter] || '<p>Materi pembelajaran akan segera tersedia.</p>';
+        }
+
+        function getLatihanContent(chapter) {
+            const latihan = {
+                bab1: `
+                    <h3>Latihan Soal - Jam (اَلسَّاعَةُ)</h3>
+                    <h4>Soal 1:</h4>
+                    <p>Terjemahkan ke dalam Bahasa Arab: "Jam berapa sekarang?"</p>
+                    <p><strong>Jawaban:</strong> كَمِ السَّاعَةُ الآنَ؟</p>
+                    
+                    <h4>Soal 2:</h4>
+                    <p>Sebutkan dalam Bahasa Arab: "Jam tiga"</p>
+                    <p><strong>Jawaban:</strong> اَلسَّاعَةُ الثَّالِثَةُ</p>
+                    
+                    <h4>Soal 3:</h4>
+                    <p>Apa arti dari "دَقِيْقَةٌ"?</p>
+                    <p><strong>Jawaban:</strong> Menit</p>
+                `,
+                bab2: `
+                    <h3>Latihan Soal - Keseharian Kita (يَوْمِيَّاتُنَا)</h3>
+                    <h4>Soal 1:</h4>
+                    <p>Terjemahkan: "Saya bangun tidur pukul 5 pagi"</p>
+                    <p><strong>Jawaban:</strong> اِسْتَيْقَظْتُ فِي السَّاعَةِ الْخَامِسَةِ صَبَاحًا</p>
+                    
+                    <h4>Soal 2:</h4>
+                    <p>Apa arti dari "تَوَضَّأَ"?</p>
+                    <p><strong>Jawaban:</strong> Berwudhu</p>
+                `,
+                bab3: `
+                    <h3>Latihan Soal - Hobi (اَلْهِوَايَةُ)</h3>
+                    <h4>Soal 1:</h4>
+                    <p>Sebutkan 3 hobi dalam Bahasa Arab!</p>
+                    <p><strong>Jawaban:</strong> قِرَاءَةُ الْكُتُبِ، اَلرَّسْمُ، لَعِبُ كُرَةِ الْقَدَمِ</p>
+                    
+                    <h4>Soal 2:</h4>
+                    <p>Apa arti dari "اَلْهِوَايَةُ"?</p>
+                    <p><strong>Jawaban:</strong> Hobi</p>
+                `,
+                bab4: `
+                    <h3>Latihan Soal - Olahraga (اَلرِّيَاضَةُ)</h3>
+                    <h4>Soal 1:</h4>
+                    <p>Terjemahkan: "Saya suka bermain sepak bola"</p>
+                    <p><strong>Jawaban:</strong> أُحِبُّ لَعِبَ كُرَةِ الْقَدَمِ</p>
+                    
+                    <h4>Soal 2:</h4>
+                    <p>Apa Bahasa Arab dari "renang"?</p>
+                    <p><strong>Jawaban:</strong> السِّبَاحَةُ</p>
+                `,
+                bab5: `
+                    <h3>Latihan Soal - Profesi (اَلْمِهْنَةُ)</h3>
+                    <h4>Soal 1:</h4>
+                    <p>Sebutkan 4 profesi dalam Bahasa Arab!</p>
+                    <p><strong>Jawaban:</strong> مُدَرِّسٌ، طَبِيْبٌ، مُهَنْدِسٌ، تَاجِرٌ</p>
+                    
+                    <h4>Soal 2:</h4>
+                    <p>Apa arti dari "طَبِيْبٌ"?</p>
+                    <p><strong>Jawaban:</strong> Dokter</p>
+                `,
+                bab6: `
+                    <h3>Latihan Soal - Menjenguk Orang Sakit (عِيَادَةُ الْمَرِيْضَ)</h3>
+                    <h4>Soal 1:</h4>
+                    <p>Bagaimana cara menanyakan kabar dalam Bahasa Arab?</p>
+                    <p><strong>Jawaban:</strong> كَيْفَ حَالُكَ؟</p>
+                    
+                    <h4>Soal 2:</h4>
+                    <p>Sebutkan doa untuk orang sakit!</p>
+                    <p><strong>Jawaban:</strong> أَسْأَلُ اللهَ لَكَ الشِّفَاءَ</p>
+                `
+            };
+            return latihan[chapter] || '<p>Latihan soal akan segera tersedia.</p>';
+        }
+
+        function showMain() {
+            const mainPage = document.getElementById('mainPage');
+            const detailPage = document.getElementById('detailPage');
+
+            detailPage.classList.remove('active');
+            mainPage.style.display = 'block';
+        }
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = 'Segoe UI, Tahoma, Geneva, Verdana, sans-serif';
+            const baseSize = config.font_size || defaultConfig.font_size;
+
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, #764ba2 100%)`;
+
+            document.getElementById('appTitle').textContent = config.app_title || defaultConfig.app_title;
+            document.getElementById('appTitle').style.fontSize = `${baseSize * 2.5}px`;
+
+            document.getElementById('bab1Title').textContent = config.bab1_title || defaultConfig.bab1_title;
+            document.getElementById('bab1Subtitle').textContent = config.bab1_subtitle || defaultConfig.bab1_subtitle;
+
+            document.getElementById('bab2Title').textContent = config.bab2_title || defaultConfig.bab2_title;
+            document.getElementById('bab2Subtitle').textContent = config.bab2_subtitle || defaultConfig.bab2_subtitle;
+
+            document.getElementById('bab3Title').textContent = config.bab3_title || defaultConfig.bab3_title;
+            document.getElementById('bab3Subtitle').textContent = config.bab3_subtitle || defaultConfig.bab3_subtitle;
+
+            document.getElementById('evaluasiText').textContent = config.evaluasi_text || defaultConfig.evaluasi_text;
+
+            document.getElementById('evaluasiAkhirText').textContent = config.evaluasi_akhir_text || defaultConfig.evaluasi_akhir_text;
+
+            document.getElementById('bab4Title').textContent = config.bab4_title || defaultConfig.bab4_title;
+            document.getElementById('bab4Subtitle').textContent = config.bab4_subtitle || defaultConfig.bab4_subtitle;
+
+            document.getElementById('bab5Title').textContent = config.bab5_title || defaultConfig.bab5_title;
+            document.getElementById('bab5Subtitle').textContent = config.bab5_subtitle || defaultConfig.bab5_subtitle;
+
+            document.getElementById('bab6Title').textContent = config.bab6_title || defaultConfig.bab6_title;
+            document.getElementById('bab6Subtitle').textContent = config.bab6_subtitle || defaultConfig.bab6_subtitle;
+
+            document.getElementById('watermarkText').textContent = config.watermark_text || defaultConfig.watermark_text;
+
+            const chapterTitles = document.querySelectorAll('.chapter-title-ar');
+            chapterTitles.forEach(title => {
+                title.style.fontSize = `${baseSize * 1.8}px`;
+                title.style.color = config.text_color || defaultConfig.text_color;
+            });
+
+            const chapterSubtitles = document.querySelectorAll('.chapter-subtitle');
+            chapterSubtitles.forEach(subtitle => {
+                subtitle.style.fontSize = `${baseSize * 1.1}px`;
+            });
+
+            const buttons = document.querySelectorAll('.chapter-button:not(.evaluasi-button)');
+            buttons.forEach(button => {
+                button.style.background = `linear-gradient(135deg, ${config.button_color || defaultConfig.button_color} 0%, #f0f0f0 100%)`;
+            });
+
+            const evaluasiButton = document.querySelector('.evaluasi-button');
+            if (evaluasiButton) {
+                evaluasiButton.style.background = `linear-gradient(135deg, ${config.accent_color || defaultConfig.accent_color} 0%, #ed8936 100%)`;
+            }
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig: defaultConfig,
+                onConfigChange: onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [
+                        {
+                            get: () => config.background_color || defaultConfig.background_color,
+                            set: (value) => {
+                                config.background_color = value;
+                                window.elementSdk.setConfig({ background_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.button_color || defaultConfig.button_color,
+                            set: (value) => {
+                                config.button_color = value;
+                                window.elementSdk.setConfig({ button_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.text_color || defaultConfig.text_color,
+                            set: (value) => {
+                                config.text_color = value;
+                                window.elementSdk.setConfig({ text_color: value });
+                            }
+                        },
+                        {
+                            get: () => config.accent_color || defaultConfig.accent_color,
+                            set: (value) => {
+                                config.accent_color = value;
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    ],
+                    borderables: [],
+                    fontEditable: {
+                        get: () => config.font_family || defaultConfig.font_family,
+                        set: (value) => {
+                            config.font_family = value;
+                            window.elementSdk.setConfig({ font_family: value });
+                        }
+                    },
+                    fontSizeable: {
+                        get: () => config.font_size || defaultConfig.font_size,
+                        set: (value) => {
+                            config.font_size = value;
+                            window.elementSdk.setConfig({ font_size: value });
+                        }
+                    }
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["app_title", config.app_title || defaultConfig.app_title],
+                    ["bab1_title", config.bab1_title || defaultConfig.bab1_title],
+                    ["bab1_subtitle", config.bab1_subtitle || defaultConfig.bab1_subtitle],
+                    ["bab2_title", config.bab2_title || defaultConfig.bab2_title],
+                    ["bab2_subtitle", config.bab2_subtitle || defaultConfig.bab2_subtitle],
+                    ["bab3_title", config.bab3_title || defaultConfig.bab3_title],
+                    ["bab3_subtitle", config.bab3_subtitle || defaultConfig.bab3_subtitle],
+                    ["evaluasi_text", config.evaluasi_text || defaultConfig.evaluasi_text],
+                    ["evaluasi_akhir_text", config.evaluasi_akhir_text || defaultConfig.evaluasi_akhir_text],
+                    ["bab4_title", config.bab4_title || defaultConfig.bab4_title],
+                    ["bab4_subtitle", config.bab4_subtitle || defaultConfig.bab4_subtitle],
+                    ["bab5_title", config.bab5_title || defaultConfig.bab5_title],
+                    ["bab5_subtitle", config.bab5_subtitle || defaultConfig.bab5_subtitle],
+                    ["bab6_title", config.bab6_title || defaultConfig.bab6_title],
+                    ["bab6_subtitle", config.bab6_subtitle || defaultConfig.bab6_subtitle],
+                    ["watermark_text", config.watermark_text || defaultConfig.watermark_text]
+                ])
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99b5e2ae0289051a',t:'MTc2MjYxMzQ1Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
